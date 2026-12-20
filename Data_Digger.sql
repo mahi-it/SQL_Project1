@@ -4,6 +4,7 @@ CREATE DATABASE DATA_DIGGER;
 -- use database
 USE data_digger;
 
+
 -- Create the Customers table 
 CREATE TABLE CUSTOMERS (
     CustomerID INT PRIMARY KEY,
@@ -35,6 +36,7 @@ DELETE FROM customers WHERE CustomerID = 6;
 -- Retrieve the customer record whose name is 'Alice'.
 SELECT * FROM customers WHERE Name = 'Alice ';
 
+SELECT * FROM customers;
 
 
 -- Create the Orders table.
@@ -79,6 +81,8 @@ SELECT
     AVG(TotalAmount) AS average_TotalAmount
 FROM orders;
 
+SELECT * FROM orders;
+
 
 
 -- Create the Products table.
@@ -121,6 +125,10 @@ WHERE Price = (SELECT MAX(Price) FROM products);
 SELECT * FROM products
 WHERE Price = (SELECT MIN(Price) FROM products);
 
+SELECT * FROM products;
+
+
+
 -- Create OrderDetails Table
 CREATE TABLE OrderDetails (
     OrderDetailID INT PRIMARY KEY,
@@ -156,3 +164,5 @@ LIMIT 3;
 SELECT COUNT(*) AS Times_sold
 FROM OrderDetails
 WHERE ProductID = 204;
+
+SELECT * FROM OrderDetails;
