@@ -2,7 +2,7 @@
 CREATE DATABASE DATA_DIGGER;
 
 -- use database
-USE data_digger;
+USE DATA_DIGGER;
 
 
 -- Create the Customers table 
