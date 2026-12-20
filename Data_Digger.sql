@@ -18,7 +18,7 @@ INSERT INTO customers (CustomerID, Name, Email, Address) VALUES
               (2,'Krish Patel','Krish@gmail.com','America'),
               (3,'Reema Patel','Reema@gmail.com','Kashmir'),
               (4,'Diya Patel','Diya@gmail.com','Ahemdabad'),
-              (5,'Rahi Patel','mno@gmail.com','Uttar Pradesh'),
+              (5,'Rahi Patel','Rahi@gmail.com','Uttar Pradesh'),
               (6,'Mahir Patel','Mahir@gmail.com','Mumbai'),
               (7,'Alice','Alice@gmail.com','Baroda');
 
