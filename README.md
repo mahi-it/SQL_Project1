@@ -51,11 +51,11 @@ Data Digger provides practical experience in managing an E-Commerce Store databa
 
 ## Project Structure
 
-```text
+
 SQL_Project_1/
 │
 ├── data_digger.sql
 └── README.md
-```
 
-**Created by:** Hetvi Patel
+
+**Author** Mahi Patel
