@@ -58,4 +58,5 @@ SQL_Project_1/
 
 
 
-**Author** Mahi Patel
+ ### Author
+ Mahi Patel
