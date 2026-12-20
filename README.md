@@ -57,4 +57,5 @@ SQL_Project_1/
 └── README.md
 
 
+
 **Author** Mahi Patel
