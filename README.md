@@ -36,7 +36,7 @@ The project contains four relational tables:
 5. Execute the SQL statements in sequence.
 6. Run the SELECT queries to view and verify the results.
 
-## Learning Outcomes
+## Outcomes
 
 - Understanding how to create and manage a MySQL database.
 - Practical experience with INSERT, SELECT, UPDATE, and DELETE operations.
@@ -50,7 +50,6 @@ The project contains four relational tables:
 Data Digger provides practical experience in managing an E-Commerce Store database using MySQL. By working with four related tables and performing the required SQL queries, students can strengthen their understanding of database relationships, CRUD operations, and data analysis.
 
 ## Project Structure
-
 
 SQL_Project_1/
 │
