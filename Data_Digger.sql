@@ -4,15 +4,12 @@ CREATE DATABASE DATA_DIGGER;
 -- use database
 USE data_digger;
 
-
-
 -- Create the Customers table 
 CREATE TABLE CUSTOMERS (
     CustomerID INT PRIMARY KEY,
     Name VARCHAR(50),
     Email VARCHAR(50),
-    Address VARCHAR(20)
-    );
+    Address VARCHAR(20) );
 
 -- Inserting records into the Customers table.
 INSERT INTO customers (CustomerID, Name, Email, Address) VALUES
@@ -27,12 +24,12 @@ INSERT INTO customers (CustomerID, Name, Email, Address) VALUES
 -- Retrieve and display all customer records.
 SELECT * FROM customers;
 
--- Update the address of the customer whose current address is America.
+-- Updating the address of the customer .
 UPDATE customers
 SET Address = 'Rajasthan'
 WHERE Address = 'America';
 
--- Delete the customer record with CustomerID 6.
+-- Delete the customer record using CustomerID .
 DELETE FROM customers WHERE CustomerID = 6;
 
 -- Retrieve the customer record whose name is 'Alice'.
@@ -40,39 +37,35 @@ SELECT * FROM customers WHERE Name = 'Alice ';
 
 
 
--- Create the Orders table and link CustomerID to the Customers table.
+-- Create the Orders table.
 CREATE TABLE Orders (
     OrderID INT PRIMARY KEY,
     CustomerID INT,
     OrderDate DATE,
     TotalAmount INT,
-    FOREIGN KEY (CustomerID) REFERENCES customers (CustomerID)
-);
+    FOREIGN KEY (CustomerID) REFERENCES customers (CustomerID));
 
--- Insert sample order records into the Orders table.
-INSERT INTO Orders (OrderID, CustomerID, OrderDate, TotalAmount) VALUES
-                 (101,1,'2026-12-01',56000),
-                 (102,1,'2025-12-01',5000),
-                 (103,1,'2024-11-02',55000),
-                 (104,1,'2026-02-03',3650),
-                 (202,2,'2026-11-02',45000),
-                 (303,3,'2026-10-03',36000),
-                 (404,4,'2026-09-04',89000),
-                 (505,5,'2026-08-05',85000),
-                 (707,7,'2026-07-06',78000);
+-- Inserting records into the Orders table.
+INSERT INTO Orders (OrderID, CustomerID, OrderDate, TotalAmount)
+VALUES  (101,1,'2026-12-01',56000),
+        (102,1,'2025-12-01',5000),
+        (103,1,'2024-11-02',55000),
+        (104,1,'2026-02-03',3650),
+        (202,2,'2026-11-02',45000),
+        (303,3,'2026-10-03',36000),
+        (404,4,'2026-09-04',89000),
+        (505,5,'2026-08-05',85000),
+        (707,7,'2026-07-06',78000);
 
--- Retrieve all orders placed by the customer with CustomerID 1.
+-- Retrieve all orders placed by the specific customer .
 SELECT * FROM orders WHERE customerID = 1;
 
--- Retrieve and display all order records.
-SELECT * FROM orders;
-
--- Update the total amount of the order with OrderID 707.
+-- Updating the order's total amount.
 UPDATE orders
 SET TotalAmount = 10000
 WHERE orderID = 707;
 
--- Delete the order with OrderID 707.
+-- Delete the order using OrderID .
 DELETE FROM Orders WHERE OrderID = 707;
 
 -- Retrieve orders placed within the last 30 days.
@@ -88,15 +81,14 @@ FROM orders;
 
 
 
--- Create the Products table with ProductID as the primary key.
+-- Create the Products table.
 CREATE TABLE Products (
     ProductID INT PRIMARY KEY,
     ProductName VARCHAR(50),
     Price DECIMAL(10,2),
-    Stock INT
-);
+    Stock INT);
 
--- Insert sample product records into the Products table.
+-- Inserting records into the Products table.
 INSERT INTO Products (ProductID, ProductName, Price, Stock)
 VALUES
         (201,'Laptop',55000,15),
@@ -110,7 +102,7 @@ VALUES
 -- Retrieve all products and sort them by price in descending order.
 SELECT * FROM Products ORDER BY Price DESC;
 
--- Update the price of the product with ProductID 201.
+-- Update the price of the product using ProductID.
 UPDATE products
 SET Price = 60000
 WHERE ProductID = 201;
@@ -137,20 +129,18 @@ CREATE TABLE OrderDetails (
     Quantity INT,
     SubTotal DECIMAL(10,2),
     FOREIGN KEY (OrderID) REFERENCES orders(OrderID) ON DELETE CASCADE,
-    FOREIGN KEY (ProductID) REFERENCES products(ProductID)
-);
+    FOREIGN KEY (ProductID) REFERENCES products(ProductID));
 
--- Insert sample order-detail records into the OrderDetails table.
+-- Inserting records into the OrderDetails table.
 INSERT INTO OrderDetails (OrderDetailID, OrderID, ProductID, Quantity, SubTotal)
-VALUES
-        (1,101,201,1,50000),
+VALUE (1,101,201,1,50000),
         (2,101,202,2,30000),
         (3,202,203,2,1600),
         (4,303,204,3,1500),
         (5,404,205,2,4000),
         (6,505,206,1,6500);
 
--- Retrieve all order details for OrderID 101.
+-- Retrieve all order details for specific order.
 SELECT * FROM OrderDetails WHERE orderID = 101;
 
 -- Calculate the total revenue from all orders using SUM().
@@ -158,12 +148,11 @@ SELECT SUM(TotalAmount) AS Total_Revenue FROM orders;
 
 -- Find the top 3 most ordered products based on total quantity ordered.
 SELECT ProductID, SUM(Quantity) AS TotalQuantityOrdered
-FROM OrderDetails
-GROUP BY ProductID
+FROM OrderDetails GROUP BY ProductID
 ORDER BY TotalQuantityOrdered DESC
 LIMIT 3;
 
--- Count how many order-detail records contain ProductID 204.
+-- Count how many a specific product has been sold using COUNT().
 SELECT COUNT(*) AS Times_sold
 FROM OrderDetails
 WHERE ProductID = 204;
